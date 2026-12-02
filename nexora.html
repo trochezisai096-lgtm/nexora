@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Aprende tecnología</title>
+<style>
+:root {
+  --bg:#070b14; --panel:#101827; --text:#edf4ff;
+  --muted:#9aabc2; --blue:#168cff; --line:#24344b;
+}
+.light {
+  --bg:#f2f6fc; --panel:#fff; --text:#142238;
+  --muted:#5e6e83; --blue:#0879e8; --line:#dce5f0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--blue)}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:var(--text);text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold}
+button.secondary{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.hero{padding:85px 8%;background:radial-gradient(ellipse at 80% 20%,#123d7355,transparent 55%)}
+.tag{color:#49a9ff;font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,68px);max-width:750px;margin:18px 0}
+h1 span{color:var(--blue)}
+.hero p{max-width:620px;color:var(--muted);line-height:1.7;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+section{padding:55px 8%}
+.section-title{font-size:30px;margin-bottom:10px}
+.sub{color:var(--muted);line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.stat,.course,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
+.stat strong{font-size:27px;color:var(--blue);display:block;margin-bottom:6px}
+.toolbar{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap}
+input{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px;color:var(--text);flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:25px}
+.course{transition:.25s}
+.course:hover{transform:translateY(-5px);border-color:var(--blue)}
+.course .emoji{font-size:34px}
+.course h3{margin:13px 0 8px}
+.course p{color:var(--muted);line-height:1.5;min-height:48px}
+.progress{height:7px;background:var(--line);border-radius:9px;margin:15px 0;overflow:hidden}
+.progress div{height:100%;background:var(--blue);width:0}
+.course small{color:var(--muted)}
+.course button{width:100%;margin-top:12px}
+.lesson-list{display:grid;gap:10px;margin-top:18px}
+.lesson{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lesson button{white-space:nowrap}
+#lessonArea{display:none;margin-top:25px}
+#lessonText{line-height:1.8;color:var(--muted);white-space:pre-line}
+.quiz{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px;margin-top:20px}
+.quiz label{display:block;margin:12px 0;color:var(--text)}
+.quiz input{min-width:auto;flex:none}
+.notice{color:var(--muted);font-size:13px}
+footer{padding:35px 8%;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+@media(max-width:650px){
+ header{padding:15px 5%;flex-wrap:wrap;gap:12px}
+ nav{width:100%;overflow:auto;padding-bottom:5px}
+ nav a{white-space:nowrap}
+ section{padding:40px 5%}
+ .hero{padding:60px 5%}
+ .stats{grid-template-columns:1fr}
+ .lesson{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NEXORA.</div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#progreso">Mi progreso</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+  <button class="secondary" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="tag">APRENDE · PRACTICA · AVANZA</div>
+  <h1>El futuro de la educación <span>comienza aquí.</span></h1>
+  <p>Aprendé informática y tecnología a tu propio ritmo. Explorá cursos, resolvé desafíos y desarrollá habilidades desde cero, sin necesidad de crear una cuenta.</p>
+  <div class="actions">
+    <button onclick="document.querySelector('#cursos').scrollIntoView({behavior:'smooth'})">Explorar cursos →</button>
+    <button class="secondary" onclick="document.querySelector('#progreso').scrollIntoView({behavior:'smooth'})">Ver mi progreso</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>6</strong>Cursos disponibles</div>
+    <div class="stat"><strong>29</strong>Lecciones iniciales</div>
+    <div class="stat"><strong>100%</strong>Acceso gratuito</div>
+  </div>
+</section>
+
+<section id="cursos">
+  <div class="tag">FORMACIÓN DIGITAL</div>
+  <h2 class="section-title">Explorá nuestros cursos</h2>
+  <p class="sub">Elegí una ruta de aprendizaje y comenzá a desarrollar tus habilidades tecnológicas.</p>
+  <div class="toolbar">
+    <input id="search" placeholder="Buscar un curso..." oninput="renderCourses()">
+  </div>
+  <div class="grid" id="courseGrid"></div>
+  <div id="lessonArea" class="panel">
+    <button class="secondary" onclick="closeCourse()">← Volver a cursos</button>
+    <h2 id="courseTitle"></h2>
+    <p class="sub" id="courseDescription"></p>
+    <div id="lessonList" class="lesson-list"></div>
+    <div id="lessonContent"></div>
+  </div>
+</section>
+
+<section id="progreso">
+  <div class="tag">TU CAMINO</div>
+  <h2 class="section-title">Mi progreso</h2>
+  <p class="sub">Tus avances se guardan en este navegador. No necesitás iniciar sesión.</p>
+  <div class="stats">
+    <div class="stat"><strong id="completedCount">0</strong>Lecciones completadas</div>
+    <div class="stat"><strong id="pointsCount">0</strong>Puntos obtenidos</div>
+    <div class="stat"><strong id="badgeCount">0</strong>Insignias ganadas</div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Mis logros</h3>
+    <p id="achievements" class="sub">Completá lecciones para desbloquear tus primeras insignias.</p>
+    <button class="secondary" onclick="resetProgress()">Reiniciar mi progreso</button>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="tag">CONOCÉ NEXORA</div>
+  <h2 class="section-title">La tecnología al alcance de todos.</h2>
+  <p class="sub">NEXORA es una plataforma educativa diseñada para acercar el aprendizaje de informática a más personas. Nuestro objetivo es ofrecer contenidos claros, actividades prácticas y una experiencia sencilla para aprender a cualquier ritmo.</p>
+  <div class="grid">
+    <div class="panel"><h3>🎯 Misión</h3><p class="sub">Facilitar el aprendizaje tecnológico mediante recursos digitales accesibles y prácticos.</p></div>
+    <div class="panel"><h3>🚀 Visión</h3><p class="sub">Ser un espacio de referencia para quienes desean desarrollar sus habilidades digitales.</p></div>
+    <div class="panel"><h3>💡 Valores</h3><p class="sub">Accesibilidad, innovación, creatividad y aprendizaje continuo.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">NEXORA.</div>
+  <p>El futuro de la educación comienza aquí.</p>
+  <small>© 2026 NEXORA · Plataforma educativa</small>
+</footer>
+
+<script>
+const courses = [
+{
+ id:"html",name:"HTML desde cero",icon:"🌐",desc:"Aprendé a crear la estructura de páginas web.",lessons:[
+ ["¿Qué es HTML?","HTML significa HyperText Markup Language. Es el lenguaje que permite organizar el contenido de una página web. No es un lenguaje de programación: es un lenguaje de marcado."],
+ ["Estructura básica","Un documento HTML suele contener <!DOCTYPE html>, <html>, <head> y <body>. El contenido visible de la página se coloca dentro de body."],
+ ["Títulos y párrafos","Usá las etiquetas h1 a h6 para títulos y p para párrafos. h1 representa el título principal."],
+ ["Enlaces e imágenes","La etiqueta a crea enlaces con href. La etiqueta img muestra imágenes y utiliza src para indicar su ubicación y alt para describirla."],
+ ["Listas","ul crea listas sin orden, ol crea listas numeradas y li representa cada elemento."],
+ ["Formularios","La etiqueta form agrupa controles. input permite ingresar datos y label identifica cada campo."]
+]},
+{
+ id:"css",name:"CSS y diseño web",icon:"🎨",desc:"Dale estilo, color y personalidad a tus páginas.",lessons:[
+ ["¿Qué es CSS?","CSS significa Cascading Style Sheets. Sirve para controlar colores, tamaños, espacios y distribución visual de una página."],
+ ["Selectores","Un selector indica qué elemento modificar. p selecciona párrafos, .clase selecciona clases y #id selecciona un identificador."],
+ ["Colores y tipografía","Podés usar color, background-color, font-size y font-family para personalizar el aspecto de tu sitio."],
+ ["Modelo de caja","Cada elemento tiene contenido, padding, border y margin. Estas propiedades ayudan a controlar su espacio."],
+ ["Diseño adaptable","Las media queries permiten cambiar estilos según el tamaño de pantalla para adaptar el sitio a celulares y computadoras."]
+]},
+{
+ id:"js",name:"JavaScript",icon:"⚡",desc:"Aprendé a darle interacción a tus proyectos.",lessons:[
+ ["¿Qué es JavaScript?","JavaScript permite agregar comportamiento a una página: responder a clics, validar formularios y actualizar contenido."],
+ ["Variables","let y const permiten guardar valores. Una variable puede almacenar texto, números y otros datos."],
+ ["Condiciones","if y else permiten ejecutar instrucciones diferentes según una condición."],
+ ["Funciones","Una función agrupa instrucciones que podés ejecutar cuando las necesités."],
+ ["Eventos","Los eventos permiten reaccionar a acciones como hacer clic o escribir en un campo."]
+]},
+{
+ id:"python",name:"Python básico",icon:"🐍",desc:"Conocé uno de los lenguajes más populares.",lessons:[
+ ["¿Qué es Python?","Python es un lenguaje de programación conocido por su sintaxis clara y sus múltiples aplicaciones."],
+ ["Primer programa","La instrucción print('Hola mundo') muestra un mensaje en pantalla."],
+ ["Variables y tipos","Podés guardar texto en variables str, números enteros en int y decimales en float."],
+ ["Operadores","Los operadores permiten realizar cálculos y comparaciones, como +, -, *, / y ==."],
+ ["Bucles","for y while permiten repetir instrucciones según una secuencia o condición."]
+]},
+{
+ id:"hardware",name:"Hardware y mantenimiento",icon:"🖥️",desc:"Conocé los componentes de una computadora.",lessons:[
+ ["¿Qué es el hardware?","Es el conjunto de componentes físicos de una computadora, como la placa madre, memoria, procesador y almacenamiento."],
+ ["Procesador y memoria RAM","El procesador ejecuta instrucciones. La memoria RAM almacena temporalmente datos que los programas necesitan."],
+ ["Almacenamiento","Los discos HDD y SSD guardan archivos y programas. Los SSD suelen ofrecer mayor velocidad."],
+ ["Mantenimiento preventivo","Consiste en mantener el equipo limpio, ventilado y actualizado, siguiendo precauciones de seguridad."]
+]},
+{
+ id:"redes",name:"Redes informáticas",icon:"🌍",desc:"Descubrí cómo se conectan los dispositivos.",lessons:[
+ ["¿Qué es una red?","Una red conecta dispositivos para compartir información y recursos."],
+ ["Tipos de redes","LAN conecta dispositivos en un área limitada. WAN conecta redes a grandes distancias."],
+ ["Direcciones IP","Una dirección IP identifica un dispositivo dentro de una red y permite dirigir información."],
+ ["Router y switch","Un router conecta redes diferentes. Un switch conecta dispositivos dentro de una misma red local."]
+]}
+];
+
+let progress = JSON.parse(localStorage.getItem("nexoraProgress") || "{}");
+let currentCourse = null;
+
+function save(){localStorage.setItem("nexoraProgress",JSON.stringify(progress));updateProgress();renderCourses()}
+function done(id,index){return !!(progress[id] && progress[id].includes(index))}
+function complete(id,index){
+ if(!progress[id])progress[id]=[];
+ if(!progress[id].includes(index)){progress[id].push(index);save()}
+}
+function totalDone(){return Object.values(progress).reduce((n,a)=>n+a.length,0)}
+function renderCourses(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.getElementById("courseGrid").innerHTML=courses.filter(c=>(c.name+" "+c.desc).toLowerCase().includes(q)).map(c=>{
+ const n=progress[c.id]?.length||0;
+ return `<article class="course"><div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><div class="progress"><div style="width:${n/c.lessons.length*100}%"></div></div><small>${n} de ${c.lessons.length} lecciones completadas</small><button onclick="openCourse('${c.id}')">Entrar al curso →</button></article>`
+ }).join("");
+}
+function openCourse(id){
+ currentCourse=courses.find(c=>c.id===id);
+ document.getElementById("lessonArea").style.display="block";
+ document.getElementById("courseTitle").textContent=currentCourse.name;
+ document.getElementById("courseDescription").textContent=currentCourse.desc;
+ document.getElementById("lessonContent").innerHTML="";
+ document.getElementById("lessonList").innerHTML=currentCourse.lessons.map((l,i)=>`
+ <div class="lesson"><span>${done(id,i)?"✅":"📘"} Lección ${i+1}: ${l[0]}</span><button onclick="openLesson(${i})">${done(id,i)?"Repasar":"Estudiar"}</button></div>`).join("");
+ document.getElementById("lessonArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openLesson(i){
+ const l=currentCourse.lessons[i];
+ document.getElementById("lessonContent").innerHTML=`
+ <div class="panel" style="margin-top:20px">
+ <div class="tag">LECCIÓN ${i+1}</div><h2>${l[0]}</h2>
+ <p id="lessonText">${l[1]}</p>
+ <div class="quiz"><h3>Comprobá lo aprendido</h3>
+ <p>¿Entendiste el contenido de esta lección?</p>
+ <label><input type="radio" name="answer" value="yes"> Sí, comprendí la explicación.</label>
+ <label><input type="radio" name="answer" value="no"> Necesito repasar el contenido.</label>
+ <p id="feedback" class="notice"></p>
+ <button onclick="checkLesson(${i})">Comprobar respuesta</button>
+ </div></div>`;
+ document.getElementById("lessonContent").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function checkLesson(i){
+ const answer=document.querySelector('input[name="answer"]:checked');
+ const feedback=document.getElementById("feedback");
+ if(!answer){feedback.textContent="Seleccioná una respuesta.";return}
+ if(answer.value==="yes"){
+ complete(currentCourse.id,i);
+ feedback.textContent="¡Excelente! Lección completada. Ganaste 10 puntos.";
+ openCourse(currentCourse.id);
+ openLesson(i);
+ }else{feedback.textContent="¡No hay problema! Volvé a leer la explicación y probá de nuevo."}
+}
+function closeCourse(){
+ document.getElementById("lessonArea").style.display="none";
+ document.getElementById("lessonContent").innerHTML="";
+ document.getElementById("cursos").scrollIntoView({behavior:"smooth"});
+}
+function updateProgress(){
+ const n=totalDone();
+ document.getElementById("completedCount").textContent=n;
+ document.getElementById("pointsCount").textContent=n*10;
+ const badges=Math.floor(n/3);
+ document.getElementById("badgeCount").textContent=badges;
+ document.getElementById("achievements").textContent=badges?`🏅 ${badges} insignia(s) desbloqueada(s). ¡Seguí aprendiendo!`:"Completá 3 lecciones para ganar tu primera insignia.";
+}
+function resetProgress(){
+ if(confirm("¿Seguro que querés reiniciar todo tu progreso?")){
+ progress={};save();if(currentCourse)openCourse(currentCourse.id);
+ }
+}
+function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("nexoraTheme",document.body.classList.contains("light")?"light":"dark")}
+if(localStorage.getItem("nexoraTheme")==="light")document.body.classList.add("light");
+renderCourses();updateProgress();
+</script>
+</body>
+</html>
