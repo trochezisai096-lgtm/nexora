@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Educación del futuro</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0; min-height:100vh; font-family:Arial,sans-serif;
+ color:white; background:radial-gradient(circle at top,#102c58,#050914 65%);
+ display:flex; align-items:center; justify-content:center;
+}
+.login{
+ width:90%; max-width:420px; padding:40px 30px;
+ text-align:center; background:#0b1529;
+ border:1px solid #168cff; border-radius:22px;
+ box-shadow:0 0 35px #087bff55;
+}
+.logo{font-size:48px;font-weight:900;color:#28a4ff;letter-spacing:5px}
+h2{margin:10px 0;color:#fff}
+p{color:#a8bddb}
+input{
+ width:100%;padding:15px;margin:10px 0;
+ border-radius:9px;border:1px solid #25476d;
+ background:#101f36;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ background:#087dff;color:white;border:0;
+ border-radius:9px;font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#2695ff}
+#mensaje{margin-top:15px;color:#ff7777}
+#panel{display:none;text-align:center;width:90%;max-width:900px}
+.menu{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:25px}
+.menu div{background:#102747;border:1px solid #168cff;padding:25px;border-radius:12px;min-width:180px}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+ <div class="logo">NEXORA</div>
+ <h2>Bienvenido</h2>
+ <p>El futuro de la educación comienza aquí.</p>
+ <input id="correo" type="email" placeholder="Correo electrónico">
+ <input id="clave" type="password" placeholder="Contraseña">
+ <button onclick="entrar()">INICIAR SESIÓN</button>
+ <div id="mensaje"></div>
+</div>
+
+<div id="panel">
+ <div class="logo">NEXORA</div>
+ <h1>¡Bienvenido a tu plataforma!</h1>
+ <p>El futuro de la educación comienza aquí.</p>
+ <div class="menu">
+  <div>📚<h3>Cursos</h3></div>
+  <div>🎓<h3>Estudiantes</h3></div>
+  <div>👨‍🏫<h3>Docentes</h3></div>
+  <div>📊<h3>Calificaciones</h3></div>
+  <div>📖<h3>Biblioteca virtual</h3></div>
+  <div>📢<h3>Noticias y anuncios</h3></div>
+ </div>
+ <button onclick="location.reload()">CERRAR SESIÓN</button>
+</div>
+
+<script>
+function entrar(){
+ const correo=document.getElementById("correo").value.trim();
+ const clave=document.getElementById("clave").value;
+ if(correo==="admin@nexora.com" && clave==="123456"){
+  document.getElementById("login").style.display="none";
+  document.getElementById("panel").style.display="block";
+ }else{
+  document.getElementById("mensaje").textContent="Correo o contraseña incorrectos.";
+ }
+}
+</script>
+</body>
+</html>
