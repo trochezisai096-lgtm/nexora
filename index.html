@@ -4,78 +4,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Educación del futuro</title>
+<title>NEXORA | El futuro de la educación</title>
 <style>
-*{box-sizing:border-box}
+:root {
+  --bg:#080d18;
+  --panel:#101a2c;
+  --blue:#168cff;
+  --cyan:#00d9ff;
+  --text:#f4f8ff;
+  --muted:#a6b5ca;
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
 body{
- margin:0; min-height:100vh; font-family:Arial,sans-serif;
- color:white; background:radial-gradient(circle at top,#102c58,#050914 65%);
- display:flex; align-items:center; justify-content:center;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
 }
-.login{
- width:90%; max-width:420px; padding:40px 30px;
- text-align:center; background:#0b1529;
- border:1px solid #168cff; border-radius:22px;
- box-shadow:0 0 35px #087bff55;
+header{
+  position:sticky;top:0;z-index:10;
+  background:#080d18ee;
+  border-bottom:1px solid #168cff55;
+  backdrop-filter:blur(12px);
 }
-.logo{font-size:48px;font-weight:900;color:#28a4ff;letter-spacing:5px}
-h2{margin:10px 0;color:#fff}
-p{color:#a8bddb}
-input{
- width:100%;padding:15px;margin:10px 0;
- border-radius:9px;border:1px solid #25476d;
- background:#101f36;color:white;font-size:15px;
+nav{
+  max-width:1200px;margin:auto;padding:16px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
 }
-button{
- width:100%;padding:15px;margin-top:15px;
- background:#087dff;color:white;border:0;
- border-radius:9px;font-size:16px;font-weight:bold;
- cursor:pointer;
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--cyan)}
+.logo span{color:white}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  min-height:85vh;padding:100px 7%;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  background:
+  radial-gradient(circle at 20% 20%,#10346a 0,transparent 38%),
+  radial-gradient(circle at 80% 80%,#073c52 0,transparent 38%);
 }
-button:hover{background:#2695ff}
-#mensaje{margin-top:15px;color:#ff7777}
-#panel{display:none;text-align:center;width:90%;max-width:900px}
-.menu{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:25px}
-.menu div{background:#102747;border:1px solid #168cff;padding:25px;border-radius:12px;min-width:180px}
+.hero-content{max-width:850px}
+.tag{
+  display:inline-block;padding:8px 17px;
+  border:1px solid var(--cyan);border-radius:30px;
+  color:var(--cyan);margin-bottom:25px;
+}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.1;margin-bottom:25px}
+h1 span{color:var(--cyan)}
+.hero p{font-size:19px;color:var(--muted);margin-bottom:30px}
+.btn{
+  display:inline-block;background:var(--blue);
+  color:white;padding:13px 25px;border-radius:8px;
+  text-decoration:none;font-weight:bold;
+  transition:.25s;border:1px solid var(--blue);
+}
+.btn:hover{background:transparent;color:var(--cyan);transform:translateY(-3px)}
+section{padding:85px 7%;scroll-margin-top:80px}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:36px;margin-bottom:10px}
+.section-title p{color:var(--muted)}
+.grid{
+  max-width:1150px;margin:auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+}
+.card{
+  background:linear-gradient(145deg,#14243b,#0c1423);
+  border:1px solid #168cff44;border-radius:15px;
+  padding:27px;transition:.3s;
+}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 10px 35px #008cff22}
+.card .icon{font-size:35px;margin-bottom:15px}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.about{
+  background:#0c1423;
+  text-align:center;
+}
+.about-content{max-width:850px;margin:auto}
+.about-content p{color:var(--muted);margin:15px 0}
+.stats{display:flex;justify-content:center;gap:55px;flex-wrap:wrap;margin-top:35px}
+.stat strong{display:block;font-size:32px;color:var(--cyan)}
+.stat span{color:var(--muted)}
+.search-area{text-align:center;margin:0 auto 30px}
+.search-area input{
+  width:min(500px,100%);padding:14px 18px;
+  border:1px solid #168cff88;border-radius:8px;
+  background:#101a2c;color:white;font-size:16px;
+}
+.notice{color:var(--muted);font-size:14px;margin-top:12px}
+.contact{text-align:center;background:#0c1423}
+.contact p{color:var(--muted);margin:10px}
+footer{
+  padding:30px 7%;text-align:center;
+  background:#050912;border-top:1px solid #168cff44;
+  color:var(--muted);
+}
+footer strong{color:var(--cyan)}
+#top{
+  position:fixed;bottom:22px;right:22px;
+  background:var(--blue);color:white;
+  border:0;border-radius:50%;width:45px;height:45px;
+  font-size:20px;cursor:pointer;
+}
+@media(max-width:650px){
+  nav{justify-content:center}
+  nav ul{justify-content:center;gap:13px}
+  nav a{font-size:13px}
+  .hero{min-height:75vh;padding:75px 6%}
+  section{padding:65px 6%}
+  .stats{gap:25px}
+}
 </style>
 </head>
 <body>
-<div class="login" id="login">
- <div class="logo">NEXORA</div>
- <h2>Bienvenido</h2>
- <p>El futuro de la educación comienza aquí.</p>
- <input id="correo" type="email" placeholder="Correo electrónico">
- <input id="clave" type="password" placeholder="Contraseña">
- <button onclick="entrar()">INICIAR SESIÓN</button>
- <div id="mensaje"></div>
-</div>
 
-<div id="panel">
- <div class="logo">NEXORA</div>
- <h1>¡Bienvenido a tu plataforma!</h1>
- <p>El futuro de la educación comienza aquí.</p>
- <div class="menu">
-  <div>📚<h3>Cursos</h3></div>
-  <div>🎓<h3>Estudiantes</h3></div>
-  <div>👨‍🏫<h3>Docentes</h3></div>
-  <div>📊<h3>Calificaciones</h3></div>
-  <div>📖<h3>Biblioteca virtual</h3></div>
-  <div>📢<h3>Noticias y anuncios</h3></div>
- </div>
- <button onclick="location.reload()">CERRAR SESIÓN</button>
-</div>
+<header>
+<nav>
+  <div class="logo">NEX<span>ORA</span></div>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#estudiantes">Estudiantes</a></li>
+    <li><a href="#docentes">Docentes</a></li>
+    <li><a href="#biblioteca">Biblioteca</a></li>
+    <li><a href="#noticias">Noticias</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+</header>
 
-<script>
-function entrar(){
- const correo=document.getElementById("correo").value.trim();
- const clave=document.getElementById("clave").value;
- if(correo==="admin@nexora.com" && clave==="123456"){
-  document.getElementById("login").style.display="none";
-  document.getElementById("panel").style.display="block";
- }else{
-  document.getElementById("mensaje").textContent="Correo o contraseña incorrectos.";
- }
-}
-</script>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="tag">BIENVENIDO A NEXORA</div>
+    <h1>El futuro de la <span>educación</span> comienza aquí.</h1>
+    <p>Un espacio educativo digital creado para aprender, descubrir conocimientos y construir nuevas oportunidades.</p>
+    <a href="#cursos" class="btn">Explorar plataforma</a>
+  </div>
+</section>
+
+<section id="nosotros" class="about">
+  <div class="about-content">
+    <div class="section-title">
+      <h2>Sobre <span style="color:#00d9ff">NEXORA</span></h2>
+      <p>Educación, innovación y tecnología en un solo lugar.</p>
+    </div>
+    <p>NEXORA es una plataforma educativa diseñada para facilitar el acceso a información académica y ofrecer una experiencia digital moderna, organizada e intuitiva.</p>
+    <p><strong>Misión:</strong> facilitar el aprendizaje mediante herramientas digitales accesibles e innovadoras.</p>
+    <p><strong>Visión:</strong> ser un espacio educativo que impulse el conocimiento y la transformación digital.</p>
+    <div class="stats">
+      <div class="stat"><strong>01</strong><span>Innovación</span></div>
+      <div class="stat"><strong>02</strong><span>Aprendizaje</span></div>
+      <div class="stat"><strong>03</strong><span>Conocimiento</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cursos">
+  <div class="section-title">
+    <h2>Nuestros cursos</h2>
+    <p>Áreas de aprendizaje y formación académica.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="icon">💻</div><h3>Informática</h3><p>Conocimientos sobre computación, tecnología y herramientas digitales.</p></article>
+    <article class="card"><div class="icon">📐</div><h3>Matemáticas</h3><p>Desarrollo del pensamiento lógico y resolución de problemas.</p></article>
+    <article class="card"><div class="icon">🔬</div><h3>Ciencias</h3><p>Exploración del mundo natural y conocimiento científico.</p></article>
+    <article class="card"><div class="icon">🌎</div><h3>Idiomas</h3><p>Aprendizaje y desarrollo de habilidades lingüísticas.</p></article>
+  </div>
+</section>
+
+<section id="estudiantes" class="about">
+  <div class="section-title">
+    <h2>Área de estudiantes</h2>
+    <p>Información y recursos para acompañar el aprendizaje.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="icon">📊</div><h3>Progreso académico</h3><p>Conoce la importancia de evaluar y dar seguimiento al aprendizaje.</p></article>
+    <article class="card"><div class="icon">📝</div><h3>Actividades</h3><p>Organización de tareas, trabajos y actividades académicas.</p></article>
+    <article class="card"><div class="icon">🏅</div><h3>Logros</h3><p>Reconocimiento del esfuerzo y la dedicación al estudio.</p></article>
+  </div>
+</section>
+
+<section id="docentes">
+  <div class="section-title">
+    <h2>Área de docentes</h2>
+    <p>Herramientas e información para apoyar la enseñanza.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="icon">👨‍🏫</div><h3>Enseñanza</h3><p>Recursos para organizar y acompañar los procesos educativos.</p></article>
+    <article class="card"><div class="icon">📋</div><h3>Planificación</h3><p>Organización de contenidos, horarios y actividades.</p></article>
+    <article class="card"><div class="icon">📈</div><h3>Evaluación</h3><p>Información sobre el seguimiento del rendimiento académico.</p></article>
+  </div>
+</section>
+
+<section id="biblioteca" class="about">
+  <div class="section-title">
+    <h2>Biblioteca virtual</h2>
+    <p>Un espacio para descubrir y consultar recursos educativos.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="icon">📚</div><h3>Libros</h3><p>Material de lectura y consulta para ampliar tus conocimientos.</p></article>
+    <article class="card"><div class="icon">📄</div><h3>Documentos</h3><p>Guías y documentos de apoyo para el estudio.</p></article>
+    <article class="card"><div class="icon">🎓</div><h3>Material educativo</h3><p>Recursos de aprendizaje organizados por áreas de conocimiento.</p></article>
+  </div>
+</section>
+
+<section id="noticias">
+  <div class="section-title">
+    <h2>Noticias y anuncios</h2>
+    <p>Información y novedades de nuestra plataforma.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="icon">📢</div><h3>Bienvenido a NEXORA</h3><p>Ya puedes explorar nuestra plataforma educativa digital.</p></article>
+    <article class="card"><div class="icon">🚀</div><h3>Innovación educativa</h3><p>Seguimos apostando por nuevas formas de aprender.</p></article>
+    <article class="card"><div class="icon">🌐</div><h3>Acceso público</h3><p>NEXORA está disponible para que todos puedan conocerla.</p></article>
+  </div>
+</section>
+
+<section id="calendario" class="about">
+  <div class="section-title">
+    <h2>Calendario académico</h2>
+    <p>Un espacio para consultar y organizar actividades educativas.</p>
+  </div>
+  <div class="card" style="max-width:650px;margin:auto;text-align:center">
+    <div class="icon">📅</div>
+    <h3>Organiza tu aprendizaje</h3>
+    <p>Próximamente se podrán mostrar fechas, actividades y recordatorios académicos.</p>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="section-title">
+    <h2>Contacto y soporte</h2>
+    <p>¿Tienes alguna consulta sobre NEXORA?</p>
+  </div>
+  <p>Estamos trabajando para ofrecer una experiencia educativa clara y accesible.</p>
+  <p><strong style="color:#00d9ff">NEXORA</strong> — El futuro de la educación comienza aquí.</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 <strong>NEXORA</strong>. Todos los derechos reservados.</p>
+  <p>El futuro de la educación comienza aquí.</p>
+</footer>
+
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
 </body>
 </html>
